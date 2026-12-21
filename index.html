@@ -4,13 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Correct Number</title>
-<link id="appFavicon" rel="icon" type="image/png" href="">
-<link id="appleTouchIcon" rel="apple-touch-icon" href="">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <style>
-  html, body {
-    min-height: 100vh;
-    margin: 0;
-  }
+  html, body { min-height: 100vh; margin: 0; }
   body {
     background: linear-gradient(180deg, #87CEFA 0%, #B8E2FF 55%, #E0F6FF 100%);
     color: #0b2545;
@@ -31,22 +28,9 @@
     line-height: 1.4;
     z-index: 10;
   }
-  .terminal {
-    width: 100%;
-    max-width: 600px;
-    line-height: 1.5;
-    font-weight: 600;
-  }
-  .header-box {
-    text-align: center;
-  }
-  #siteLogoImg {
-    width: 64px;
-    height: 64px;
-    border-radius: 14px;
-    display: block;
-    margin: 6px auto 4px auto;
-  }
+  .terminal { width: 100%; max-width: 600px; line-height: 1.5; font-weight: 600; }
+  .header-box { text-align: center; }
+  #siteLogoImg { width: 64px; height: 64px; border-radius: 14px; display: block; margin: 6px auto 4px auto; }
   .green-line { color: #0a7e24; font-weight: bold; }
   .orange-title { color: #e85d04; font-weight: bold; font-size: 1.35em; margin: 4px 0; }
   .cyan { color: #006494; }
@@ -56,60 +40,25 @@
   .red { color: #c9182b; }
   .gray { color: #1d3557; }
   .white { color: #071930; font-weight: bold; }
-
   #pressStartPrompt {
-    font-size: 1.5rem;
-    font-weight: 900;
-    color: #e85d04;
-    text-align: center;
-    margin: 35px 0;
-    padding: 14px;
-    border: 2px dashed #0a7e24;
-    background: rgba(255, 255, 255, 0.35);
-    animation: blink 1.1s infinite;
-    cursor: pointer;
+    font-size: 1.5rem; font-weight: 900; color: #e85d04; text-align: center;
+    margin: 35px 0; padding: 14px; border: 2px dashed #0a7e24;
+    background: rgba(255, 255, 255, 0.35); animation: blink 1.1s infinite; cursor: pointer;
   }
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.35; }
-  }
-
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
   #bigCountdown {
-    font-size: 4.5rem;
-    font-weight: 900;
-    color: #FFB703;
+    font-size: 4.5rem; font-weight: 900; color: #FFB703;
     text-shadow: 2px 3px 0px #9e6b00, 0 0 12px rgba(255, 183, 3, 0.45);
-    text-align: center;
-    margin: 18px 0;
-    letter-spacing: 3px;
-    min-height: 5.2rem;
-    display: none;
-    align-items: center;
-    justify-content: center;
+    text-align: center; margin: 18px 0; letter-spacing: 3px;
+    min-height: 5.2rem; display: none; align-items: center; justify-content: center;
   }
-  .input-line {
-    display: none;
-    align-items: center;
-    margin-top: 10px;
-  }
+  .input-line { display: none; align-items: center; margin-top: 10px; }
   input {
-    background: transparent;
-    border: none;
-    border-bottom: 2px solid #0a7e24;
-    color: #071930;
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: bold;
-    outline: none;
-    flex: 1;
-    margin-left: 8px;
+    background: transparent; border: none; border-bottom: 2px solid #0a7e24;
+    color: #071930; font-family: inherit; font-size: 16px; font-weight: bold;
+    outline: none; flex: 1; margin-left: 8px;
   }
-  #replayPrompt {
-    display: none;
-    margin-top: 14px;
-    font-weight: bold;
-    color: #071930;
-  }
+  #replayPrompt { display: none; margin-top: 14px; font-weight: bold; color: #071930; }
   #log div { margin-bottom: 6px; }
 </style>
 </head>
@@ -120,7 +69,7 @@
 <div class="terminal">
   <div class="header-box">
     <div class="green-line">============================================</div>
-    <img id="siteLogoImg" alt="The Correct Number Logo">
+    <img src="logo.png" id="siteLogoImg" alt="The Correct Number Logo">
     <div class="orange-title">The Correct Number</div>
     <div id="bestDisplay" class="green"></div>
     <div class="green-line">============================================</div>
@@ -134,7 +83,6 @@
 
   <div id="pressStartPrompt">Press any key to start</div>
   <div id="bigCountdown"></div>
-
   <div id="log"></div>
 
   <div class="input-line" id="inputArea">
@@ -146,40 +94,7 @@
 </div>
 
 <script>
-  (function buildCleanLogo() {
-    const c = document.createElement('canvas');
-    c.width = 256; c.height = 256;
-    const ctx = c.getContext('2d');
-    ctx.beginPath();
-    ctx.roundRect(8, 8, 240, 240, 50);
-    ctx.fillStyle = '#6ec6ff';
-    ctx.fill();
-    ctx.lineWidth = 12;
-    ctx.strokeStyle = '#0b2545';
-    ctx.stroke();
-
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.font = '900 110px Arial Black, Impact, sans-serif';
-    ctx.lineWidth = 11;
-    ctx.strokeStyle = '#0b2545';
-    ctx.strokeText('?', 128, 98);
-    ctx.fillStyle = '#ffb703';
-    ctx.fillText('?', 128, 98);
-
-    ctx.font = '900 58px Arial Black, Impact, sans-serif';
-    ctx.lineWidth = 9;
-    ctx.strokeText('1000', 128, 182);
-    ctx.fillText('1000', 128, 182);
-
-    const url = c.toDataURL('image/png');
-    document.getElementById('appFavicon').href = url;
-    document.getElementById('appleTouchIcon').href = url;
-    document.getElementById('siteLogoImg').src = url;
-  })();
-
   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
   function beep(freq, duration) {
     if (audioCtx.state === 'suspended') audioCtx.resume();
     const osc = audioCtx.createOscillator();
@@ -188,99 +103,60 @@
     osc.frequency.value = freq;
     gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration / 1000);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + duration / 1000);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + duration / 1000);
   }
-
   const noiseBuffer = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.1, audioCtx.sampleRate);
   const noiseData = noiseBuffer.getChannelData(0);
-  for (let i = 0; i < noiseData.length; i++) {
-    noiseData[i] = Math.random() * 2 - 1;
-  }
+  for (let i = 0; i < noiseData.length; i++) noiseData[i] = Math.random() * 2 - 1;
 
   function playRealTrumpetNote(freq, startTime, duration, volume = 0.25) {
-    const harmonics = new Float32Array([
-      0, 0.85, 1.00, 0.92, 0.78, 0.62, 0.48, 0.34, 0.22, 0.14, 0.09, 0.05, 0.03, 0.015
-    ]);
-    const imag = new Float32Array(harmonics.length);
-    const trumpetWave = audioCtx.createPeriodicWave(harmonics, imag, { disableNormalization: false });
-
+    const harmonics = new Float32Array([0, 0.85, 1.00, 0.92, 0.78, 0.62, 0.48, 0.34, 0.22, 0.14, 0.09, 0.05, 0.03, 0.015]);
+    const trumpetWave = audioCtx.createPeriodicWave(harmonics, new Float32Array(harmonics.length), { disableNormalization: false });
     const osc = audioCtx.createOscillator();
     osc.setPeriodicWave(trumpetWave);
-
     osc.frequency.setValueAtTime(freq * 0.975, startTime);
     osc.frequency.exponentialRampToValueAtTime(freq, startTime + 0.028);
-
     if (duration > 0.35) {
-      const vibrato = audioCtx.createOscillator();
-      const vibGain = audioCtx.createGain();
+      const vibrato = audioCtx.createOscillator(); const vibGain = audioCtx.createGain();
       vibrato.frequency.setValueAtTime(5.2, startTime);
       vibGain.gain.setValueAtTime(0, startTime);
       vibGain.gain.linearRampToValueAtTime(freq * 0.006, startTime + 0.22);
-      vibrato.connect(vibGain);
-      vibGain.connect(osc.frequency);
-      vibrato.start(startTime);
-      vibrato.stop(startTime + duration + 0.05);
+      vibrato.connect(vibGain); vibGain.connect(osc.frequency);
+      vibrato.start(startTime); vibrato.stop(startTime + duration + 0.05);
     }
-
     const brassFilter = audioCtx.createBiquadFilter();
-    brassFilter.type = 'lowpass';
-    brassFilter.Q.setValueAtTime(1.8, startTime);
+    brassFilter.type = 'lowpass'; brassFilter.Q.setValueAtTime(1.8, startTime);
     brassFilter.frequency.setValueAtTime(freq * 1.5, startTime);
     brassFilter.frequency.exponentialRampToValueAtTime(Math.min(5500, freq * 9), startTime + 0.04);
     brassFilter.frequency.exponentialRampToValueAtTime(Math.min(3600, freq * 6), startTime + duration);
-
     const bellPeak = audioCtx.createBiquadFilter();
-    bellPeak.type = 'peaking';
-    bellPeak.frequency.setValueAtTime(1150, startTime);
-    bellPeak.Q.setValueAtTime(2.0, startTime);
-    bellPeak.gain.setValueAtTime(6.5, startTime);
-
-    const breathSrc = audioCtx.createBufferSource();
-    breathSrc.buffer = noiseBuffer;
+    bellPeak.type = 'peaking'; bellPeak.frequency.setValueAtTime(1150, startTime);
+    bellPeak.Q.setValueAtTime(2.0, startTime); bellPeak.gain.setValueAtTime(6.5, startTime);
+    const breathSrc = audioCtx.createBufferSource(); breathSrc.buffer = noiseBuffer;
     const breathFilter = audioCtx.createBiquadFilter();
-    breathFilter.type = 'bandpass';
-    breathFilter.frequency.setValueAtTime(freq * 3, startTime);
-    breathFilter.Q.setValueAtTime(3.0, startTime);
+    breathFilter.type = 'bandpass'; breathFilter.frequency.setValueAtTime(freq * 3, startTime); breathFilter.Q.setValueAtTime(3.0, startTime);
     const breathGain = audioCtx.createGain();
     breathGain.gain.setValueAtTime(volume * 0.35, startTime);
     breathGain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.035);
-
-    breathSrc.connect(breathFilter);
-    breathFilter.connect(breathGain);
-    breathGain.connect(audioCtx.destination);
-    breathSrc.start(startTime);
-    breathSrc.stop(startTime + 0.04);
-
+    breathSrc.connect(breathFilter); breathFilter.connect(breathGain); breathGain.connect(audioCtx.destination);
+    breathSrc.start(startTime); breathSrc.stop(startTime + 0.04);
     const mainGain = audioCtx.createGain();
     mainGain.gain.setValueAtTime(0.0001, startTime);
     mainGain.gain.linearRampToValueAtTime(volume, startTime + 0.025);
     mainGain.gain.setValueAtTime(volume * 0.92, startTime + Math.max(0.03, duration - 0.035));
     mainGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-
-    osc.connect(brassFilter);
-    brassFilter.connect(bellPeak);
-    bellPeak.connect(mainGain);
-    mainGain.connect(audioCtx.destination);
-
-    osc.start(startTime);
-    osc.stop(startTime + duration + 0.03);
+    osc.connect(brassFilter); brassFilter.connect(bellPeak); bellPeak.connect(mainGain); mainGain.connect(audioCtx.destination);
+    osc.start(startTime); osc.stop(startTime + duration + 0.03);
   }
-
   function playTrumpetChord(freqs, startTime, duration, volumePerNote = 0.095) {
-    freqs.forEach((f, idx) => {
-      playRealTrumpetNote(f, startTime + idx * 0.003, duration, volumePerNote);
-    });
+    freqs.forEach((f, idx) => playRealTrumpetNote(f, startTime + idx * 0.003, duration, volumePerNote));
   }
-
   function playVictoryFanfare() {
     if (audioCtx.state === 'suspended') audioCtx.resume();
     const now = audioCtx.currentTime + 0.03;
     const chordCEGC = [261.63, 329.63, 392.00, 523.25];
     const grid = 0.17;
-
     playTrumpetChord(chordCEGC, now, grid * 0.85, 0.09);
     playTrumpetChord(chordCEGC, now + grid * 1, grid * 0.85, 0.095);
     playTrumpetChord(chordCEGC, now + grid * 2, grid * 0.85, 0.10);
@@ -288,160 +164,69 @@
   }
 
   let bestTime = localStorage.getItem('theCorrectNumberBest') ? parseFloat(localStorage.getItem('theCorrectNumberBest')) : null;
-  let target, attempts, won, startTime;
-  let hasStartedSession = false;
-  let isCountingDown = false;
-  let phaseTimers = [];
+  let target, attempts, won, startTime, hasStartedSession = false, isCountingDown = false, phaseTimers = [];
+  const logEl = document.getElementById('log'), inputAreaEl = document.getElementById('inputArea'), inputEl = document.getElementById('guessInput');
+  const replayPromptEl = document.getElementById('replayPrompt'), bestEl = document.getElementById('bestDisplay');
+  const bigCountdownEl = document.getElementById('bigCountdown'), pressStartEl = document.getElementById('pressStartPrompt');
 
-  const logEl = document.getElementById('log');
-  const inputAreaEl = document.getElementById('inputArea');
-  const inputEl = document.getElementById('guessInput');
-  const replayPromptEl = document.getElementById('replayPrompt');
-  const bestEl = document.getElementById('bestDisplay');
-  const bigCountdownEl = document.getElementById('bigCountdown');
-  const pressStartEl = document.getElementById('pressStartPrompt');
-
-  function clearPhaseTimers() {
-    phaseTimers.forEach(t => clearTimeout(t));
-    phaseTimers = [];
-  }
-
-  function updateBestDisplay() {
-    if (bestTime !== null) {
-      bestEl.textContent = `Personal Best: ${bestTime.toFixed(2)} seconds`;
-    }
-  }
-
+  function clearPhaseTimers() { phaseTimers.forEach(t => clearTimeout(t)); phaseTimers = []; }
+  function updateBestDisplay() { if (bestTime !== null) bestEl.textContent = `Personal Best: ${bestTime.toFixed(2)} seconds`; }
   function addLog(text, colorClass = '') {
     const div = document.createElement('div');
     if (colorClass) div.className = colorClass;
-    div.textContent = text;
-    logEl.appendChild(div);
+    div.textContent = text; logEl.appendChild(div);
     window.scrollTo(0, document.body.scrollHeight);
   }
-
   function runCountdownSequence() {
-    isCountingDown = true;
-    inputAreaEl.style.display = 'none';
-    replayPromptEl.style.display = 'none';
-    bigCountdownEl.style.display = 'flex';
-
-    bigCountdownEl.textContent = '3';
-    beep(440, 120);
-
+    isCountingDown = true; inputAreaEl.style.display = 'none'; replayPromptEl.style.display = 'none'; bigCountdownEl.style.display = 'flex';
+    bigCountdownEl.textContent = '3'; beep(440, 120);
+    phaseTimers.push(setTimeout(() => { bigCountdownEl.textContent = '2'; beep(440, 120); }, 1000));
+    phaseTimers.push(setTimeout(() => { bigCountdownEl.textContent = '1'; beep(440, 120); }, 2000));
     phaseTimers.push(setTimeout(() => {
-      bigCountdownEl.textContent = '2';
-      beep(440, 120);
-    }, 1000));
-
-    phaseTimers.push(setTimeout(() => {
-      bigCountdownEl.textContent = '1';
-      beep(440, 120);
-    }, 2000));
-
-    phaseTimers.push(setTimeout(() => {
-      bigCountdownEl.textContent = 'GUESS';
-      beep(880, 220);
-      isCountingDown = false;
-      inputAreaEl.style.display = 'flex';
-      inputEl.value = '';
-      inputEl.focus();
+      bigCountdownEl.textContent = 'GUESS'; beep(880, 220); isCountingDown = false;
+      inputAreaEl.style.display = 'flex'; inputEl.value = ''; inputEl.focus();
     }, 3000));
-
-    phaseTimers.push(setTimeout(() => {
-      bigCountdownEl.style.display = 'none';
-      bigCountdownEl.textContent = '';
-    }, 4000));
+    phaseTimers.push(setTimeout(() => { bigCountdownEl.style.display = 'none'; bigCountdownEl.textContent = ''; }, 4000));
   }
-
   function startGame() {
-    clearPhaseTimers();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    target = Math.floor(Math.random() * 1000) + 1;
-    attempts = 0;
-    won = false;
-    startTime = null;
-    logEl.innerHTML = '';
-    updateBestDisplay();
-
-    runCountdownSequence();
+    clearPhaseTimers(); if (audioCtx.state === 'suspended') audioCtx.resume();
+    target = Math.floor(Math.random() * 1000) + 1; attempts = 0; won = false; startTime = null; logEl.innerHTML = '';
+    updateBestDisplay(); runCountdownSequence();
   }
-
-  function handleInitialStart() {
-    if (hasStartedSession) return;
-    hasStartedSession = true;
-    pressStartEl.style.display = 'none';
-    startGame();
-  }
+  function handleInitialStart() { if (hasStartedSession) return; hasStartedSession = true; pressStartEl.style.display = 'none'; startGame(); }
 
   document.addEventListener('keydown', (e) => {
-    if (!hasStartedSession) {
-      e.preventDefault();
-      handleInitialStart();
-      return;
-    }
-
-    if (won && e.key === 'Enter') {
-      e.preventDefault();
-      startGame();
-    }
+    if (!hasStartedSession) { e.preventDefault(); handleInitialStart(); return; }
+    if (won && e.key === 'Enter') { e.preventDefault(); startGame(); }
   });
-
   pressStartEl.addEventListener('click', handleInitialStart);
 
   inputEl.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' || isCountingDown || won) return;
     e.stopPropagation();
-
-    const val = inputEl.value.trim();
-    inputEl.value = '';
-
+    const val = inputEl.value.trim(); inputEl.value = '';
     if (!startTime) startTime = performance.now();
-
     const guess = Number(val);
-    if (!val || !Number.isInteger(guess)) {
-      addLog(`> ${val} — Invalid number! Please enter a whole number.`, 'red');
-      return;
-    }
-    if (guess < 1 || guess > 1000) {
-      addLog(`> ${guess} — Stay between 1 and 1000!`, 'red');
-      return;
-    }
-
+    if (!val || !Number.isInteger(guess)) { addLog(`> ${val} — Invalid number! Please enter a whole number.`, 'red'); return; }
+    if (guess < 1 || guess > 1000) { addLog(`> ${guess} — Stay between 1 and 1000!`, 'red'); return; }
     attempts++;
-    if (guess < target) {
-      addLog(`> ${guess} — Too LOW!`, 'yellow');
-      beep(300, 80);
-    } else if (guess > target) {
-      addLog(`> ${guess} — Too HIGH!`, 'magenta');
-      beep(500, 80);
-    } else {
+    if (guess < target) { addLog(`> ${guess} — Too LOW!`, 'yellow'); beep(300, 80); }
+    else if (guess > target) { addLog(`> ${guess} — Too HIGH!`, 'magenta'); beep(500, 80); }
+    else {
       won = true;
       const elapsed = (performance.now() - startTime) / 1000;
       addLog(`> ${guess}`, 'green');
       addLog(`NAILED IT! The Correct Number was ${target}.`, 'green');
       addLog(`Attempts: ${attempts} | Time: ${elapsed.toFixed(2)} seconds`, 'cyan');
-
       if (bestTime === null || elapsed < bestTime) {
-        bestTime = elapsed;
-        localStorage.setItem('theCorrectNumberBest', bestTime);
-        updateBestDisplay();
-        addLog('NEW RECORD SAVED!', 'yellow');
+        bestTime = elapsed; localStorage.setItem('theCorrectNumberBest', bestTime);
+        updateBestDisplay(); addLog('NEW RECORD SAVED!', 'yellow');
       }
-
       playVictoryFanfare();
-
-      inputAreaEl.style.display = 'none';
-      replayPromptEl.style.display = 'block';
+      inputAreaEl.style.display = 'none'; replayPromptEl.style.display = 'block';
     }
   });
-
-  document.body.addEventListener('click', () => {
-    if (hasStartedSession && !isCountingDown && !won) {
-      inputEl.focus();
-    }
-  });
-
+  document.body.addEventListener('click', () => { if (hasStartedSession && !isCountingDown && !won) inputEl.focus(); });
   updateBestDisplay();
 </script>
 </body>
